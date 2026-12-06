@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Espace agence · HALL640</title>
+<meta name="robots" content="noindex,nofollow"><title>CRM HALL640</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
@@ -94,7 +94,7 @@ const dpc=(l,c)=>l?`<span class="dpc" style="background:${(c||DPC)[L7.indexOf(l)
 const nNew=()=>LEADS.filter(l=>l.statut==="nouveau").length;
 
 /* ───────── Connexion ───────── */
-function login(err){root.innerHTML=`<div class="login"><div class="card"><img src="../logo-emblem.png" alt="HALL640"><h1>Espace agence</h1><p class="mute" style="margin:0 0 18px">HALL640 · Pays basque &amp; sud Landes</p><form id="lf"><label class="l" for="se">E-mail</label><input id="se" type="email" autocomplete="username" required><label class="l" for="sp">Mot de passe</label><input id="sp" type="password" autocomplete="current-password" required>${err?`<div class="msgbox">${esc(err)}</div>`:""}<p style="margin:18px 0 0"><button class="btn" style="width:100%;justify-content:center" type="submit">Se connecter</button></p></form></div></div>`;
+function login(err){root.innerHTML=`<div class="login"><div class="card"><img src="../logo-emblem.png" alt="HALL640"><h1>CRM HALL640</h1><p class="mute" style="margin:0 0 18px">HALL640 · Pays basque &amp; sud Landes</p><form id="lf"><label class="l" for="se">E-mail</label><input id="se" type="email" autocomplete="username" required><label class="l" for="sp">Mot de passe</label><input id="sp" type="password" autocomplete="current-password" required>${err?`<div class="msgbox">${esc(err)}</div>`:""}<p style="margin:18px 0 0"><button class="btn" style="width:100%;justify-content:center" type="submit">Se connecter</button></p></form></div></div>`;
 $("#lf").onsubmit=async e=>{e.preventDefault();try{await sbAuth({email:$("#se").value.trim(),password:$("#sp").value},"password");start()}catch(x){login(x.message)}}}
 async function loadAll(){const [b,m,l]=await Promise.all([sb("/rest/v1/biens?select=data&order=ts.desc"),sb("/rest/v1/mandats?select=*"),sb("/rest/v1/leads?select=*&order=created_at.desc&limit=500")]);BIENS=b.map(x=>x.data);MAND={};m.forEach(x=>MAND[x.id]=x.data);LEADS=l}
 async function start(){try{await loadAll()}catch(e){SS=null;try{localStorage.removeItem("h640sb")}catch(x){}return login(e.message)}route()}
@@ -102,7 +102,7 @@ function logout(){try{localStorage.removeItem("h640sb")}catch(e){}SS=null;login(
 
 /* ───────── Structure ───────── */
 function shell(view,html){const l=(h,k,i,t)=>`<a href="#${h}" class="${view===k?"on":""}">${ico[i]}<span>${t}</span>${k==="messages"&&nNew()?`<em class="n">${nNew()}</em>`:""}</a>`;
-root.innerHTML=`<div class="shell"><aside class="side"><div class="brand"><img src="../logo-emblem.png" alt=""><div><b>HALL640</b><span>Espace agence</span></div></div>
+root.innerHTML=`<div class="shell"><aside class="side"><div class="brand"><img src="../logo-emblem.png" alt=""><div><b>CRM HALL640</b><span>Agence immobilière</span></div></div>
 <nav class="nav">${l("/","accueil","home","Tableau de bord")}${l("/biens","biens","bien","Mes biens")}${l("/messages","messages","msg","Messages")}<a href="${SITE}" target="_blank" rel="noopener">${ico.site}<span>Voir le site</span></a></nav><div class="sp"></div><nav class="nav"><button id="lo">${ico.out}<span>Se déconnecter</span></button></nav></aside>
 <main>${html}</main></div><nav class="mob">${[["/","accueil","home","Accueil"],["/biens","biens","bien","Biens"],["/messages","messages","msg","Messages"]].map(([h,k,i,t])=>`<a href="#${h}" class="${view===k?"on":""}">${ico[i]}${t}${k==="messages"&&nNew()?`<em class="n">${nNew()}</em>`:""}</a>`).join("")}<button id="lo2">${ico.out}Sortir</button></nav>`;
 $("#lo").onclick=logout;$("#lo2").onclick=logout}
