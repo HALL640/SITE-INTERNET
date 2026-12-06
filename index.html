@@ -126,7 +126,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
       <div class="fl"><div id="flogo"></div><p style="margin-top:22px;max-width:300px">Agence immobilière du Pays basque et du sud des Landes, pour l'achat, la vente et l'immobilier neuf.</p></div>
       <div><h4>Acheter</h4><a href="#acheter">Biens à vendre</a><a href="#acheter" data-go="Hossegor">Hossegor</a><a href="#acheter" data-go="Biarritz">Biarritz</a><a href="#acheter" data-go="Saint-Jean-de-Luz">Saint-Jean-de-Luz</a><a href="#favoris">Mes favoris</a></div>
       <div><h4>Neuf</h4><a href="#neuf">Programmes neufs</a><a href="#vefa">Acheter en VEFA</a><a href="#vefa-simulateur">Simulateur d'appels de fonds</a><a href="#espace">Espace acquéreur</a></div>
-      <div><h4>Services</h4><a href="#vendre">Estimation en ligne</a><a href="#financer">Capacité d'emprunt</a><a href="#financer-locatif">Investissement locatif</a><a href="#pro">Professionnels et foncier</a><a href="#journal">Le journal</a><a href="#agence">L'agence</a><a href="#contact">Contact</a><a href="#crm">Espace agence</a></div>
+      <div><h4>Services</h4><a href="#vendre">Estimation en ligne</a><a href="#financer">Capacité d'emprunt</a><a href="#financer-locatif">Investissement locatif</a><a href="#pro">Professionnels et foncier</a><a href="#journal">Le journal</a><a href="#agence">L'agence</a><a href="#contact">Contact</a></div>
     </div>
     <div class="seo"><h4>Recherches fréquentes</h4><p><a href="#acheter" data-go="Hossegor" data-ty="Maison">Maison à vendre à Hossegor</a><a href="#acheter" data-go="Seignosse" data-ty="Villa">Villa à vendre à Seignosse</a><a href="#acheter" data-go="Biarritz" data-ty="Appartement">Appartement à vendre à Biarritz</a><a href="#acheter" data-env="Vue mer">Bien vue mer au Pays basque</a><a href="#acheter" data-env="Maison basque">Maison basque à vendre</a><a href="#acheter" data-env="Bord du lac">Maison au bord du lac d'Hossegor</a><a href="#acheter" data-ty="Villa" data-env="Piscine">Villa avec piscine</a><a href="#acheter" data-ty="Terrain">Terrain à bâtir dans les Landes</a><a href="#neuf">Programmes neufs Pays basque et Landes</a><a href="#vendre">Estimation immobilière en ligne</a><a href="#pro">Foncier pour promoteurs</a><a href="#financer">Simulation capacité d'emprunt</a></p></div>
     <div class="bot"><span>© HALL640 · Pays basque &amp; sud Landes</span><span>Mentions légales, carte professionnelle, garant financier et médiateur : à renseigner avant la mise en ligne</span></div>
@@ -619,7 +619,7 @@ app.innerHTML=`
 .mprice{display:none}@media(max-width:1000px){.bd2{grid-template-columns:1fr}.bside{position:static}.mprice{display:flex;align-items:center;justify-content:space-between;gap:14px;font:300 32px/1 var(--serif);color:var(--teal);margin:18px 0 0}}
 @media(max-width:760px){.bg2{grid-template-columns:1fr 1fr;grid-template-rows:240px 140px 140px}.bg2 div:first-child{grid-column:span 2;grid-row:auto}}
 </style>
-<div class="wrap"><div class="bg2"><div>${media(b,0)}${b.ex?`<span style="top:12px;bottom:auto;background:var(--gold);color:var(--night)">Exclusivité</span>`:""}</div>${[["Séjour","interieur"],["Environnement",b.d==="40"?"lac":"ocean"],["Chambre","interieur"],["Extérieur",b.sc[0]]].map(([l,k],i)=>`<div>${b.photos&&b.photos[i+1]?`<img class="scene" src="/_blob/${b.photos[i+1]}" alt="" loading="lazy">`:`${scene(k,(b.sc[1]+i+1)%3,b.sc[2]+i+1)}<span>${l}</span>`}</div>`).join("")}</div></div></div>
+<div class="wrap"><div class="bg2"><div>${media(b,0)}${b.ex?`<span style="top:12px;bottom:auto;background:var(--gold);color:var(--night)">Exclusivité</span>`:""}</div>${[["Séjour","interieur"],["Environnement",b.d==="40"?"lac":"ocean"],["Chambre","interieur"],["Extérieur",b.sc[0]]].map(([l,k],i)=>`<div>${b.photos&&b.photos[i+1]?`<img class="scene" src="photos/${b.photos[i+1]}" alt="" loading="lazy">`:`${scene(k,(b.sc[1]+i+1)%3,b.sc[2]+i+1)}<span>${l}</span>`}</div>`).join("")}</div></div></div>
 <section class="sec" style="padding-top:44px"><div class="wrap bd2">
  <div><p style="font-size:14px;color:var(--mute);margin:0 0 10px"><a href="#acheter">Acheter</a> · ${b.v} (${b.d}) · Réf. ${b.r}</p><h1 style="font-size:clamp(36px,4.6vw,58px)">${b.n}</h1><p class="mprice num">${eur(b.p)} <button class="btn bt" data-lead="visite" data-ctx="${b.r} · ${b.n}">Visiter</button></p>
   <div class="fx2">${b.ty==="Terrain"?`<div><b>${b.ter.toLocaleString("fr-FR")} m²</b>Terrain</div>`:`<div><b>${b.s} m²</b>Surface habitable</div><div><b>${b.pc}</b>Pièces</div><div><b>${b.ch}</b>Chambres</div>${b.ter?`<div><b>${b.ter.toLocaleString("fr-FR")} m²</b>Terrain</div>`:""}`}<div><b>${b.ty}</b>Type</div></div>
@@ -820,7 +820,7 @@ table.cmp{width:100%;border-collapse:collapse;background:#fff;font-size:14.5px;m
   $$("#dvr [data-i]").forEach(el=>{const f=()=>{hl=+el.dataset.i;render()};el.onclick=f;el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
   $("#dlf").onsubmit=async e=>{e.preventDefault();const ok=$("#dl1").value.trim()&&($("#dl2").value.trim()||/\S+@\S+\.\S+/.test($("#dl3").value))&&$("#dl5").checked;if(!ok){$("#dlo").innerHTML=`<p class="err" style="color:#F2B8A8">Indiquez votre nom, un téléphone ou un e-mail, et cochez la case d'accord.</p>`;return}
    const sent=await saveLead({kind:"Estimation",ctx:`${cur.ty} de ${cur.s} m² à ${cur.v}${cur.a?" — "+cur.a:""} · fourchette ${eur(lo)} – ${eur(hi)}`,nom:$("#dl1").value.trim().slice(0,120),tel:$("#dl2").value.trim().slice(0,40),email:$("#dl3").value.trim().slice(0,120),msg:$("#dl4").value});
-   $("#dlo").innerHTML=sent?`<p style="color:var(--goldl)">Merci, votre demande d'estimation a bien été transmise. Un conseiller vous rappelle rapidement.</p>`:`<p style="color:var(--goldl)">Merci. Dans cette maquette, votre demande n'a pas pu être enregistrée : sur le site en ligne, elle arrivera directement dans le CRM.</p>`}};
+   $("#dlo").innerHTML=sent?`<p style="color:var(--goldl)">Merci, votre demande d'estimation a bien été transmise. Un conseiller vous rappelle rapidement.</p>`:`<p style="color:var(--goldl)">Merci. Votre demande n'a pas pu être envoyée. Merci de réessayer dans un instant.</p>`}};
  $("#dvf").onsubmit=e=>{e.preventDefault();const v=$("#dc").value,s=+$("#ds").value,ty=$("#dt").value,a=$("#da").value.trim(),er=$("#derr");
   if(!v||!s||s<10){er.hidden=false;er.textContent="Indiquez votre commune et la surface de votre bien.";return}er.hidden=true;
   const all=dvf(v,ty);comps=all.filter(c=>Math.abs(c.s-s)/s<.45);if(comps.length<6)comps=all.slice().sort((x,y)=>Math.abs(x.s-s)-Math.abs(y.s-s)).slice(0,8);comps=comps.slice(0,10);
@@ -864,7 +864,7 @@ function leadForm(el,kind,ctx){const[t,sub]=LEAD[kind]||LEAD.rdv;
  const f=el.querySelector("form");f.onsubmit=async e=>{e.preventDefault();const out=f.querySelector(".out"),ok=f.f1.value.trim()&&(f.f2.value.trim()||/\S+@\S+\.\S+/.test(f.f3.value))&&f.f5.checked;
   if(!ok){out.innerHTML=`<p class="err">Indiquez votre nom, un téléphone ou un e-mail, et cochez la case d'accord.</p>`;return}
   out.innerHTML=`<p style="color:var(--mute)">Envoi…</p>`;const sent=await saveLead({kind:t,ctx,nom:f.f1.value.trim().slice(0,120),tel:f.f2.value.trim().slice(0,40),email:f.f3.value.trim().slice(0,120),msg:f.f4.value.trim().slice(0,2000)});
-  out.innerHTML=sent?`<p style="color:#2E7D66">Merci, votre demande a bien été transmise à l'agence. Un conseiller vous recontacte rapidement.</p>`:`<p style="color:#2E7D66">Merci. Dans cette maquette, votre demande n'a pas pu être enregistrée : sur le site en ligne, elle arrivera directement dans le CRM de l'agence.</p>`}}
+  out.innerHTML=sent?`<p style="color:#2E7D66">Merci, votre demande a bien été transmise à l'agence. Un conseiller vous recontacte rapidement.</p>`:`<p style="color:#2E7D66">Merci. Votre demande n'a pas pu être envoyée. Merci de réessayer dans un instant.</p>`}}
 const modal=$("#modal");let lastF=null;
 function openLead(kind,ctx){lastF=document.activeElement;leadForm($("#mbody"),kind,ctx);modal.classList.add("open");setTimeout(()=>$("#mbody #f1").focus(),50)}
 function closeLead(){modal.classList.remove("open");if(lastF)lastF.focus()}
@@ -878,16 +878,17 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-lead]");if
 
 /* ───────── Données en direct (base partagée du site et du CRM) ───────── */
 const SAMPLE_BIENS=BIENS.slice();let LIVE=false,DB=null,USR=null,UID=null,CANEDIT=false,ASSETS=null,ALLB=[],MANDATS={},LEADS=[],crmSubs=false;
-const ID_RE=/^[\w-]{1,80}$/,D40=["Hossegor","Seignosse","Capbreton","Labenne"],STATUTS={en_ligne:"En ligne",brouillon:"Brouillon",sous_offre:"Sous offre",vendu:"Vendu"};
+const ID_RE=/^[\w-]{1,80}$/,PH_RE=/^[\w.-]{1,100}$/,D40=["Hossegor","Seignosse","Capbreton","Labenne"],STATUTS={en_ligne:"En ligne",brouillon:"Brouillon",sous_offre:"Sous offre",vendu:"Vendu"};
 function clean(id,d){if(!d||typeof d!=="object"||!ID_RE.test(id))return null;const t=(x,m)=>esc(String(x??"").slice(0,m||300)),n=x=>{x=+x;return isFinite(x)&&x>=0?x:0};
  const ty=TYPES.includes(d.ty)?d.ty:"Maison",v=COORD[d.v]?d.v:"Hossegor",env=Array.isArray(d.env)?d.env.filter(e=>ENVIES.includes(e)):[];
- const photos=Array.isArray(d.photos)?d.photos.filter(x=>typeof x==="string"&&ID_RE.test(x)).slice(0,12):[];let h=7;for(const c of id)h=(h*31+c.charCodeAt(0))%9973;
+ const photos=Array.isArray(d.photos)?d.photos.filter(x=>typeof x==="string"&&PH_RE.test(x)).slice(0,12):[];let h=7;for(const c of id)h=(h*31+c.charCodeAt(0))%9973;
  const k=env.includes("Maison basque")?"basque":env.includes("Bord du lac")?"lac":ty==="Appartement"?"appart":ty==="Terrain"?"dunes":"villa";
  return{r:id,n:t(d.n,140)||"Bien sans titre",v,d:D40.includes(v)?"40":"64",ty,p:n(d.p),s:n(d.s),pc:n(d.pc),ch:n(d.ch),ter:n(d.ter),env,dpe:/^[A-G]$/.test(d.dpe)?d.dpe:"",ex:!!d.ex,nw:!!d.nw,sc:[k,h%3,h],photos,desc:t(d.desc,4000),statut:STATUTS[d.statut]?d.statut:"brouillon",ts:n(d.ts)}}
-const media=(b,i=0)=>b.photos&&b.photos[i]?`<img class="scene" src="/_blob/${b.photos[i]}" alt="" loading="lazy">`:scene(...(i?[b.sc[0],(b.sc[1]+i)%3,b.sc[2]+i]:b.sc));
+const media=(b,i=0)=>b.photos&&b.photos[i]?`<img class="scene" src="photos/${b.photos[i]}" alt="" loading="lazy">`:scene(...(i?[b.sc[0],(b.sc[1]+i)%3,b.sc[2]+i]:b.sc));
 function applyBiens(){const pub=ALLB.filter(b=>b.statut==="en_ligne"||b.statut==="sous_offre").sort((a,b)=>b.ts-a.ts);LIVE=pub.length>0;BIENS.length=0;(LIVE?pub:SAMPLE_BIENS).forEach(b=>BIENS.push(b));document.body.classList.toggle("live",LIVE)}
 function rerender(){const r=route;if(r==="accueil")home();else if(r==="acheter"){keepB=1;acheter()}else if(r.startsWith("bien-"))bien(r.slice(5));else if(r==="favoris")favoris();else if(r==="crm"||r==="crm-biens"||r==="crm-demandes")crm(r);else return;reveal()}
-async function initData(){if(!window.claude||!claude.use)return;try{USR=await claude.use("user");DB=await claude.use("db")}catch(e){return}
+async function loadStatic(){try{const r=await fetch("biens.json",{cache:"no-cache"});if(!r.ok)return;const a=await r.json();if(!Array.isArray(a))return;ALLB=a.map(d=>d&&clean(String(d.id||""),d)).filter(Boolean);applyBiens();rerender()}catch(e){}}
+async function initData(){if(!window.claude||!claude.use){loadStatic();return}try{USR=await claude.use("user");DB=await claude.use("db")}catch(e){return}
  if(USR){try{UID=await USR.id();CANEDIT=await USR.canEdit()}catch(e){}}
  if(CANEDIT){try{ASSETS=await claude.use("assets")}catch(e){}}
  if(!DB)return;
@@ -896,7 +897,7 @@ async function initData(){if(!window.claude||!claude.use)return;try{USR=await cl
 function crmSubscribe(){if(crmSubs||!DB)return;crmSubs=true;
  DB.collection("crm/main/mandats").onSnapshot(s=>{MANDATS={};s.docs.forEach(d=>{MANDATS[d.id]=d.data()});if(route.startsWith("crm-edit"))return;if(route==="crm")crm(route)},()=>{});
  DB.collection("leads").onSnapshot(s=>{LEADS=[];s.docs.forEach(d=>{const it=d.data().items;if(Array.isArray(it))it.forEach((x,i)=>{if(x&&typeof x==="object")LEADS.push({uid:d.id,i,...x})})});LEADS.sort((a,b)=>String(b.at).localeCompare(String(a.at)));if(route==="crm"||route==="crm-demandes")crm(route)},()=>{})}
-async function saveLead(o){if(!DB||!UID)return false;try{const ref=DB.collection("leads").doc(UID),s=await ref.get(),it=s.exists&&Array.isArray(s.data().items)?s.data().items.slice(-49):[];it.push({...o,at:new Date().toISOString(),statut:"nouveau"});await ref.set({items:it});return true}catch(e){return false}}
+async function saveLead(o){if(!DB||!UID){try{const r=await fetch("https://formsubmit.co/ajax/j.castillon.hall640@gmail.com",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:"HALL640 - "+(o.kind||"Demande")+" - "+(o.nom||""),_template:"table",_captcha:"false",type:o.kind||"",contexte:o.ctx||"",nom:o.nom||"",telephone:o.tel||"",email:o.email||"",message:o.msg||""})});return r.ok}catch(e){return false}}try{const ref=DB.collection("leads").doc(UID),s=await ref.get(),it=s.exists&&Array.isArray(s.data().items)?s.data().items.slice(-49):[];it.push({...o,at:new Date().toISOString(),statut:"nouveau"});await ref.set({items:it});return true}catch(e){return false}}
 
 /* ───────── CRM : espace agence ───────── */
 let FORM=null,CRMQ="";
