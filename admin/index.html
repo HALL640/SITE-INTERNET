@@ -28,35 +28,25 @@ ol{padding-left:20px}ol li{margin:6px 0}
 <header><b>HALL640 · ESPACE AGENCE</b><div class="row"><a href="../" target="_blank">Voir le site</a><button class="btn o hide" id="out" style="color:#fff;border-color:#fff;background:none">Se déconnecter</button></div></header>
 <main id="app"></main>
 <script>
-const OWNER="HALL640",REPO="SITE-INTERNET",BR="main",API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const SB="https://uxqnbmfnezamxsjcbpbl.supabase.co",SBK="sb_publishable_3sinOFPkXBLrS4p_qlWpig_3Uv2xwL8";
 const TYPES=["Villa","Maison","Appartement","Propriété","Terrain"],VILLES=["Hossegor","Seignosse","Capbreton","Labenne","Anglet","Biarritz","Bidart","Guéthary","Saint-Jean-de-Luz","Arcangues","Ahetze"],
 ENVIES=["Vue mer","Bord du lac","Maison basque","Sous les pins","Piscine","Proche golf","Proche plages"],STAT={en_ligne:"En ligne",sous_offre:"Sous offre",brouillon:"Brouillon",vendu:"Vendu"};
 const $=s=>document.querySelector(s),app=$("#app"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let TOK="",BIENS=[],SHA="",ED=null;
-try{TOK=localStorage.getItem("h640tok")||""}catch(e){}
-const H=()=>({Authorization:"Bearer "+TOK,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
-const b64d=s=>new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g,"")),c=>c.charCodeAt(0)));
-const b64e=s=>{const u=new TextEncoder().encode(s);let r="";u.forEach(c=>r+=String.fromCharCode(c));return btoa(r)};
-async function gh(path,opt={}){const r=await fetch(API+path+(opt.method?"":"?ref="+BR+"&t="+Date.now()),{...opt,headers:{...H(),...(opt.headers||{})}});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(r.status===401?"Jeton refusé ou expiré.":r.status===403||r.status===404?"Accès refusé : le jeton n'a pas le droit d'écrire dans ce dépôt.":(j.message||"Erreur "+r.status));return j}
-async function load(){const j=await gh("biens.json");SHA=j.sha;try{BIENS=JSON.parse(b64d(j.content))}catch(e){BIENS=[]}if(!Array.isArray(BIENS))BIENS=[]}
-async function saveBiens(msg){const j=await gh("biens.json",{method:"PUT",body:JSON.stringify({message:msg,content:b64e(JSON.stringify(BIENS,null,1)),sha:SHA,branch:BR})});SHA=j.content.sha}
+const PH=SB+"/storage/v1/object/public/photos/";let SS=null,BIENS=[],ED=null;
+try{SS=JSON.parse(localStorage.getItem("h640sb")||"null")}catch(e){}
+const hd=(x)=>({apikey:SBK,Authorization:"Bearer "+(SS?SS.access_token:SBK),...(x||{})});
+async function sbAuth(body,type){const r=await fetch(SB+"/auth/v1/token?grant_type="+type,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||!j.access_token)throw new Error("E-mail ou mot de passe incorrect.");SS=j;try{localStorage.setItem("h640sb",JSON.stringify(j))}catch(e){}}
+async function sb(path,opt={}){const run=()=>fetch(SB+path,{...opt,headers:hd(opt.headers)});let r=await run();if(r.status===401&&SS&&SS.refresh_token){try{await sbAuth({refresh_token:SS.refresh_token},"refresh_token");r=await run()}catch(e){}}
+ if(!r.ok){let m="";try{m=(await r.json()).message||""}catch(e){}throw new Error(r.status===401?"Session expirée, reconnectez-vous.":m||"Erreur "+r.status)}const t=await r.text();return t?JSON.parse(t):null}
+const J={"Content-Type":"application/json"};
 function notice(t,k){const m=$("#note");if(m)m.innerHTML=t?`<div class="msg ${k||"ok"}">${esc(t)}</div>`:""}
-function login(err){$("#out").classList.add("hide");app.innerHTML=`<div class="card" style="max-width:640px;margin:30px auto"><h1>Connexion</h1><p>Accès réservé à l'agence. Collez ici votre jeton GitHub (il reste uniquement dans ce navigateur).</p>
-<label for="t">Jeton GitHub</label><input id="t" type="password" autocomplete="off" placeholder="github_pat_...">${err?`<div class="msg err">${esc(err)}</div>`:""}
-<p style="margin-top:14px"><button class="btn" id="go">Se connecter</button></p>
-<details style="margin-top:14px"><summary>Comment obtenir le jeton ?</summary><ol>
-<li>Connectez-vous à GitHub avec un compte membre de l'organisation HALL640.</li>
-<li>Allez sur <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
-<li>Nom : « Espace agence ». Durée : 90 jours. Resource owner : <b>HALL640</b>.</li>
-<li>Repository access : « Only select repositories » puis SITE-INTERNET.</li>
-<li>Permissions → Repository permissions → <b>Contents : Read and write</b>.</li>
-<li>Generate token, copiez-le et collez-le ci-dessus.</li></ol></details></div>`;
-$("#go").onclick=async()=>{TOK=$("#t").value.trim();if(!TOK)return;try{await load();try{localStorage.setItem("h640tok",TOK)}catch(e){}list()}catch(e){TOK="";login(e.message)}}}
+function login(err){$("#out").classList.add("hide");app.innerHTML=`<div class="card" style="max-width:520px;margin:30px auto"><h1>Connexion</h1><p>Accès réservé à l'agence.</p><label for="se">E-mail</label><input id="se" type="email" autocomplete="username"><label for="sp">Mot de passe</label><input id="sp" type="password" autocomplete="current-password">${err?`<div class="msg err">${esc(err)}</div>`:""}<p style="margin-top:14px"><button class="btn" id="sg">Se connecter</button></p></div>`;
+const go=async()=>{try{await sbAuth({email:$("#se").value.trim(),password:$("#sp").value},"password");start()}catch(e){login(e.message)}};$("#sg").onclick=go;$("#sp").onkeydown=e=>{if(e.key==="Enter")go()}}
+async function start(){try{BIENS=(await sb("/rest/v1/biens?select=data&order=ts.desc")).map(x=>x.data);list()}catch(e){SS=null;try{localStorage.removeItem("h640sb")}catch(x){}login(e.message)}}
 function list(){ED=null;$("#out").classList.remove("hide");
-const rows=BIENS.slice().sort((a,b)=>(b.ts||0)-(a.ts||0)).map(b=>`<tr><td><b>${esc(b.n)}</b><br><small>${esc(b.id)} · ${esc(b.v)}</small></td><td>${(+b.p||0).toLocaleString("fr-FR")} €</td><td><span class="tag ${esc(b.statut)}">${STAT[b.statut]||esc(b.statut)}</span></td><td><button class="btn o" data-e="${esc(b.id)}">Modifier</button></td></tr>`).join("");
-app.innerHTML=`<div class="row" style="justify-content:space-between"><div><h1>Biens</h1><small>Les modifications apparaissent sur le site après environ 1 minute.</small></div><button class="btn" id="new">+ Ajouter un bien</button></div><div id="note"></div>
-<div class="card" style="margin-top:14px">${BIENS.length?`<table><tr><th>Bien</th><th>Prix</th><th>Statut</th><th></th></tr>${rows}</table>`:"<p>Aucun bien publié pour le moment. Le site affiche des biens d'exemple tant que cette liste est vide.</p>"}</div>
-<div class="card"><h2>Messages et demandes</h2><p>Demandes d'estimation et de contact envoyées depuis le site.</p><button class="btn o" id="msgs">Voir les messages</button></div>`;
+const rows=BIENS.map(b=>`<tr><td><b>${esc(b.n)}</b><br><small>${esc(b.id)} · ${esc(b.v)}</small></td><td>${(+b.p||0).toLocaleString("fr-FR")} €</td><td><span class="tag ${esc(b.statut)}">${STAT[b.statut]||esc(b.statut)}</span></td><td><button class="btn o" data-e="${esc(b.id)}">Modifier</button></td></tr>`).join("");
+app.innerHTML=`<div class="row" style="justify-content:space-between"><div><h1>Biens</h1><small>Les modifications sont visibles tout de suite sur le site.</small></div><div class="row"><button class="btn o" id="msgs">Messages</button><button class="btn" id="new">+ Ajouter un bien</button></div></div><div id="note"></div>
+<div class="card" style="margin-top:14px">${BIENS.length?`<table><tr><th>Bien</th><th>Prix</th><th>Statut</th><th></th></tr>${rows}</table>`:"<p>Aucun bien publié pour le moment. Le site affiche des biens d'exemple tant que cette liste est vide.</p>"}</div>`;
 $("#new").onclick=()=>form(null);$("#msgs").onclick=msgs;app.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>form(b.dataset.e))}
 function slug(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40)}
 function opts(a,v){return a.map(x=>`<option ${x===v?"selected":""}>${x}</option>`).join("")}
@@ -71,30 +61,23 @@ app.innerHTML=`<h1>${b?"Modifier le bien":"Nouveau bien"}</h1><div id="note"></d
 <label>Photos (la première est la photo principale)</label><input id="up" type="file" accept="image/*" multiple><div class="ph" id="ph"></div>
 <p class="row" style="margin-top:20px"><button class="btn" id="sv" type="submit">Enregistrer et publier</button><button class="btn o" type="button" id="cx">Annuler</button>${b?`<button class="btn d" type="button" id="dl" style="margin-left:auto">Supprimer</button>`:""}</p></form>`;
 drawPh();$("#cx").onclick=list;$("#up").onchange=upload;$("#f").onsubmit=save;if(b)$("#dl").onclick=del}
-function drawPh(){$("#ph").innerHTML=ED.photos.map((p,i)=>`<div><img src="../photos/${esc(p)}" alt=""><button type="button" data-r="${i}" title="Retirer">×</button></div>`).join("");$("#ph").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ED.photos.splice(+b.dataset.r,1);drawPh()})}
-function shrink(f){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>{const r=new FileReader();r.onload=()=>res(r.result.split(",")[1]);r.readAsDataURL(b)},"image/jpeg",.85)};im.onerror=()=>rej(new Error("Image illisible : "+f.name));im.src=u})}
+function drawPh(){$("#ph").innerHTML=ED.photos.map((p,i)=>`<div><img src="${PH}${esc(p)}" alt=""><button type="button" data-r="${i}" title="Retirer">×</button></div>`).join("");$("#ph").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{ED.photos.splice(+b.dataset.r,1);drawPh()})}
+function shrink(f){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b),"image/jpeg",.85)};im.onerror=()=>rej(new Error("Image illisible : "+f.name));im.src=u})}
 async function upload(e){const fs=[...e.target.files];if(!fs.length)return;const base=slug($("#n").value)||"bien";$("#sv").disabled=true;
-try{for(const f of fs){notice("Envoi de "+f.name+"…");const data=await shrink(f),name=base+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)+".jpg";await gh("photos/"+name,{method:"PUT",body:JSON.stringify({message:"Photo "+name,content:data,branch:BR})});ED.photos.push(name);drawPh()}notice("Photos ajoutées.")}catch(x){notice(x.message,"err")}$("#sv").disabled=false;e.target.value=""}
+try{for(const f of fs){notice("Envoi de "+f.name+"…");const blob=await shrink(f),name=base+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5)+".jpg";await sb("/storage/v1/object/photos/"+name,{method:"POST",headers:{"Content-Type":"image/jpeg"},body:blob});ED.photos.push(name);drawPh()}notice("Photos ajoutées. Pensez à enregistrer.")}catch(x){notice(x.message,"err")}$("#sv").disabled=false;e.target.value=""}
 async function save(e){e.preventDefault();const g=i=>$("#"+i).value,n=i=>Math.max(0,+g(i)||0);
 if(!ED.id)ED.id=(slug(g("n"))||"bien")+"-"+Date.now().toString(36).slice(-4);
 Object.assign(ED,{n:g("n").trim(),v:g("v"),ty:g("ty"),statut:g("st"),p:n("p"),s:n("s"),pc:n("pc"),ch:n("ch"),ter:n("ter"),dpe:g("dpe"),env:[...document.querySelectorAll('[name=env]:checked')].map(x=>x.value),ex:$("#ex").checked,nw:$("#nw").checked,desc:g("d").trim(),ts:Date.now()});
-$("#sv").disabled=true;notice("Publication…");try{await load();const i=BIENS.findIndex(x=>x.id===ED.id);if(i>=0)BIENS[i]=ED;else BIENS.push(ED);await saveBiens((i>=0?"Modification ":"Ajout ")+ED.n);list();notice("Enregistré. Visible sur le site dans environ 1 minute.")}catch(x){notice(x.message,"err");$("#sv").disabled=false}}
-async function del(){if(!confirm("Supprimer définitivement ce bien ?"))return;try{await load();BIENS=BIENS.filter(x=>x.id!==ED.id);await saveBiens("Suppression "+ED.n);list();notice("Bien supprimé.")}catch(x){notice(x.message,"err")}}
-
-const SB="https://uxqnbmfnezamxsjcbpbl.supabase.co",SBK="sb_publishable_3sinOFPkXBLrS4p_qlWpig_3Uv2xwL8";let SS=null;try{SS=JSON.parse(localStorage.getItem("h640sb")||"null")}catch(e){}
-const sbH=()=>({apikey:SBK,Authorization:"Bearer "+(SS?SS.access_token:SBK),"Content-Type":"application/json"});
-async function sbAuth(body,type){const r=await fetch(SB+"/auth/v1/token?grant_type="+type,{method:"POST",headers:{apikey:SBK,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json();if(!r.ok||!j.access_token)throw new Error("E-mail ou mot de passe incorrect.");SS=j;try{localStorage.setItem("h640sb",JSON.stringify(j))}catch(e){}}
-async function sbq(path,opt={}){let r=await fetch(SB+"/rest/v1/"+path,{...opt,headers:{...sbH(),...(opt.headers||{})}});if(r.status===401&&SS&&SS.refresh_token){try{await sbAuth({refresh_token:SS.refresh_token},"refresh_token");r=await fetch(SB+"/rest/v1/"+path,{...opt,headers:{...sbH(),...(opt.headers||{})}})}catch(e){}}if(!r.ok)throw new Error(r.status===401?"Session expirée.":"Erreur "+r.status);return opt.method&&opt.method!=="GET"?null:r.json()}
-function msgLogin(err){app.innerHTML=`<div class="card" style="max-width:520px;margin:30px auto"><h1>Messages</h1><p>Connectez-vous avec le compte de l'agence.</p><label for="se">E-mail</label><input id="se" type="email" autocomplete="username"><label for="sp">Mot de passe</label><input id="sp" type="password" autocomplete="current-password">${err?`<div class="msg err">${esc(err)}</div>`:""}<p class="row" style="margin-top:14px"><button class="btn" id="sg">Se connecter</button><button class="btn o" id="sb2">Retour</button></p></div>`;
-$("#sb2").onclick=list;$("#sg").onclick=async()=>{try{await sbAuth({email:$("#se").value.trim(),password:$("#sp").value},"password");msgs()}catch(e){msgLogin(e.message)}}}
-async function msgs(){if(!SS)return msgLogin();let rows;try{rows=await sbq("leads?select=*&order=created_at.desc&limit=200")}catch(e){SS=null;try{localStorage.removeItem("h640sb")}catch(x){}return msgLogin(e.message)}
+$("#sv").disabled=true;notice("Publication…");try{await sb("/rest/v1/biens?on_conflict=id",{method:"POST",headers:{...J,Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({id:ED.id,statut:ED.statut,ts:ED.ts,data:ED})});await start();notice("Enregistré. Visible sur le site.")}catch(x){notice(x.message,"err");$("#sv").disabled=false}}
+async function del(){if(!confirm("Supprimer définitivement ce bien ?"))return;try{await sb("/rest/v1/biens?id=eq."+encodeURIComponent(ED.id),{method:"DELETE"});await start();notice("Bien supprimé.")}catch(x){notice(x.message,"err")}}
+async function msgs(){let rows;try{rows=await sb("/rest/v1/leads?select=*&order=created_at.desc&limit=200")}catch(e){return notice(e.message,"err")}
 const d=x=>new Date(x).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"});
 app.innerHTML=`<div class="row" style="justify-content:space-between"><div><h1>Messages</h1><small>${rows.filter(x=>x.statut==="nouveau").length} nouveau(x) sur ${rows.length}</small></div><button class="btn o" id="sb2">← Biens</button></div><div id="note"></div>
 ${rows.length?rows.map(m=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(m.nom||"Sans nom")} <span class="tag ${m.statut==="nouveau"?"en_ligne":""}">${m.statut==="nouveau"?"Nouveau":"Traité"}</span></b><small>${d(m.created_at)} · ${esc(m.kind)}</small></div>
 <p style="margin:8px 0 4px">${m.tel?`<a href="tel:${esc(m.tel)}">${esc(m.tel)}</a> `:""}${m.email?`<a href="mailto:${esc(m.email)}">${esc(m.email)}</a>`:""}</p>${m.ctx?`<small>${esc(m.ctx)}</small>`:""}${m.msg?`<p style="white-space:pre-wrap">${esc(m.msg)}</p>`:""}
 <div class="row"><button class="btn o" data-t="${m.id}" data-s="${m.statut==="nouveau"?"traite":"nouveau"}">${m.statut==="nouveau"?"Marquer traité":"Remettre en nouveau"}</button><button class="btn d" data-x="${m.id}">Supprimer</button></div></div>`).join(""):'<div class="card"><p>Aucun message pour le moment.</p></div>'}`;
-$("#sb2").onclick=list;app.querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{try{await sbq("leads?id=eq."+b.dataset.t,{method:"PATCH",body:JSON.stringify({statut:b.dataset.s})});msgs()}catch(e){notice(e.message,"err")}});
-app.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer ce message ?"))return;try{await sbq("leads?id=eq."+b.dataset.x,{method:"DELETE"});msgs()}catch(e){notice(e.message,"err")}})}
-$("#out").onclick=()=>{try{localStorage.removeItem("h640tok")}catch(e){}TOK="";login()};
-if(TOK)load().then(list).catch(e=>{TOK="";login(e.message)});else login();
+$("#sb2").onclick=list;app.querySelectorAll("[data-t]").forEach(b=>b.onclick=async()=>{try{await sb("/rest/v1/leads?id=eq."+b.dataset.t,{method:"PATCH",headers:J,body:JSON.stringify({statut:b.dataset.s})});msgs()}catch(e){notice(e.message,"err")}});
+app.querySelectorAll("[data-x]").forEach(b=>b.onclick=async()=>{if(!confirm("Supprimer ce message ?"))return;try{await sb("/rest/v1/leads?id=eq."+b.dataset.x,{method:"DELETE"});msgs()}catch(e){notice(e.message,"err")}})}
+$("#out").onclick=()=>{try{localStorage.removeItem("h640sb")}catch(e){}SS=null;login()};
+if(SS)start();else login();
 </script></body></html>
