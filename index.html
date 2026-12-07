@@ -130,7 +130,7 @@ a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;c
       <div><h4>Services</h4><a href="#vendre">Estimation en ligne</a><a href="#financer">Capacité d'emprunt</a><a href="#financer-locatif">Investissement locatif</a><a href="#pro">Professionnels et foncier</a><a href="#journal">Le journal</a><a href="#agence">L'agence</a><a href="#contact">Contact</a></div>
     </div>
     <div class="seo"><h4>Recherches fréquentes</h4><p><a href="#acheter" data-go="Hossegor" data-ty="Maison">Maison à vendre à Hossegor</a><a href="#acheter" data-go="Seignosse" data-ty="Villa">Villa à vendre à Seignosse</a><a href="#acheter" data-go="Biarritz" data-ty="Appartement">Appartement à vendre à Biarritz</a><a href="#acheter" data-env="Vue mer">Bien vue mer au Pays basque</a><a href="#acheter" data-env="Maison basque">Maison basque à vendre</a><a href="#acheter" data-env="Bord du lac">Maison au bord du lac d'Hossegor</a><a href="#acheter" data-ty="Villa" data-env="Piscine">Villa avec piscine</a><a href="#acheter" data-ty="Terrain">Terrain à bâtir dans les Landes</a><a href="#neuf">Programmes neufs Pays basque et Landes</a><a href="#vendre">Estimation immobilière en ligne</a><a href="#pro">Foncier pour promoteurs</a><a href="#financer">Simulation capacité d'emprunt</a></p></div>
-    <div class="bot"><span>© HALL640 · Pays basque &amp; sud Landes</span><span>Mentions légales, carte professionnelle, garant financier et médiateur : à renseigner avant la mise en ligne</span></div>
+    <div class="bot"><span>© HALL640 · Pays basque &amp; sud Landes</span><span><a href="#mentions">Mentions légales</a> · SAS Hall 640 · Carte professionnelle n° CPI 6401 2020 000 045 169 « Transactions sur immeubles et fonds de commerce » délivrée par la CCI des Landes · 515 avenue de la Molle, 40150 Soorts-Hossegor</span></div>
   </div>
 </footer>
 
@@ -851,6 +851,35 @@ function contact(){app.innerHTML=`
  <div><h3 style="font-size:30px;margin-bottom:14px">L'agence</h3><p style="color:var(--mute)">Hossegor, Landes.</p><p style="margin:14px 0 0;font-size:19px;line-height:1.9"><a href="tel:+33611461374" style="color:var(--teal);font-weight:500">+33 6 11 46 13 74</a><br><a href="mailto:j.castillon.hall640@gmail.com" style="color:var(--teal);font-weight:500">j.castillon.hall640@gmail.com</a></p><div class="map" style="background:#fff;padding:14px;margin-top:20px">${mapSvg()}</div></div></div></section>
 <style>@media(max-width:900px){#app .est{grid-template-columns:1fr!important}}</style>`;leadForm($("#cbox"),"rdv","")}
 
+function mentions(){app.innerHTML=`<section class="wrap" style="padding:150px clamp(18px,4vw,56px) 90px;max-width:900px">
+<p class="k">Informations légales</p><h1 style="font-size:clamp(36px,5vw,60px);margin:12px 0 30px">Mentions légales</h1>
+<style>.ml h2{font-size:28px;margin:38px 0 10px}.ml p,.ml li{font-size:16.5px;color:var(--ink);max-width:720px}.ml li{margin:4px 0}.ml dl{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:8px 20px;margin:0;max-width:760px}.ml dt{color:var(--mute)}.ml dd{margin:0}@media(max-width:640px){.ml dl{grid-template-columns:1fr;gap:0}.ml dd{margin-bottom:10px}}</style>
+<div class="ml">
+<h2>Éditeur du site</h2>
+<dl><dt>Raison sociale</dt><dd>SAS Hall 640 (HALL640, agence immobilière)</dd>
+<dt>Siège</dt><dd>515 avenue de la Molle, 40150 Soorts-Hossegor</dd>
+<dt>N° d'identification</dt><dd>888 569 530</dd>
+<dt>Représentant légal</dt><dd>Jérôme Castillon</dd>
+<dt>Téléphone</dt><dd><a href="tel:+33611461374">+33 6 11 46 13 74</a></dd>
+<dt>E-mail</dt><dd><a href="mailto:j.castillon.hall640@gmail.com">j.castillon.hall640@gmail.com</a></dd>
+<dt>Directeur de la publication</dt><dd>Jérôme Castillon</dd></dl>
+<h2>Carte professionnelle</h2>
+<dl><dt>Carte n°</dt><dd>CPI 6401 2020 000 045 169</dd>
+<dt>Activité</dt><dd>Transactions sur immeubles et fonds de commerce</dd>
+<dt>Délivrée par</dt><dd>la Chambre de commerce et d'industrie des Landes, le 23/09/2026</dd>
+<dt>Valable jusqu'au</dt><dd>22/09/2029</dd>
+<dt>Titulaire</dt><dd>SAS Hall 640, 515 avenue de la Molle, 40150 Soorts-Hossegor</dd></dl>
+<p style="margin-top:14px">Le titulaire de la carte exerce son activité dans le cadre de la loi n° 70-9 du 2 janvier 1970 (loi Hoguet). La suite des informations réglementaires est consultable sur <a href="https://www.professionnels-immobilier.cci.fr" target="_blank" rel="noopener">www.professionnels-immobilier.cci.fr</a>.</p>
+<h2>Hébergement</h2>
+<p>Site hébergé par GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (GitHub Pages).</p>
+<h2>Honoraires et annonces</h2>
+<p>Les prix des biens sont indiqués en euros. Sauf mention contraire, les honoraires de l'agence sont à la charge du vendeur. Les annonces indiquent, lorsqu'elles sont disponibles, la classe de performance énergétique (DPE) et la classe d'émissions de gaz à effet de serre (GES) du bien. Les informations figurant sur le site n'ont pas de valeur contractuelle et peuvent évoluer ; les simulateurs fournissent des estimations indicatives.</p>
+<h2>Données personnelles</h2>
+<p>Les informations saisies dans les formulaires du site (nom, téléphone, e-mail, message) sont utilisées uniquement pour répondre à votre demande et vous recontacter. Elles sont destinées à l'agence HALL640, responsable du traitement, et ne sont pas revendues. Vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition : écrivez-nous à <a href="mailto:j.castillon.hall640@gmail.com">j.castillon.hall640@gmail.com</a>. Vous pouvez aussi introduire une réclamation auprès de la CNIL (cnil.fr). Le site n'utilise pas de cookies publicitaires ; la liste de vos favoris est conservée uniquement dans votre navigateur.</p>
+<h2>Propriété intellectuelle</h2>
+<p>Les textes, images, logos et éléments graphiques du site sont la propriété de HALL640 ou de leurs ayants droit. Toute reproduction sans autorisation est interdite.</p>
+</div></section>`}
+
 function notFound(){app.innerHTML=`<section class="wrap" style="padding:200px clamp(18px,4vw,56px);min-height:70vh"><p class="k">Page introuvable</p><h1 style="font-size:clamp(40px,6vw,72px);margin:14px 0 24px">Cette porte ne mène nulle part</h1><a href="#accueil" class="btn bt">Retour à l'accueil</a></section>`}
 
 /* ───────── Formulaire de contact (modale et page) ───────── */
@@ -1014,7 +1043,7 @@ const META={crm:["Espace agence | HALL640","CRM de l'agence HALL640."],accueil:[
  financer:["Simulateurs : capacité d'emprunt, financement, investissement locatif | HALL640","Calculez votre capacité d'emprunt selon la règle des 35 %, votre plan de financement et la rentabilité d'un investissement locatif."],
  journal:["Le journal : vivre, acheter et vendre au Pays basque et dans les Landes | HALL640","Destinations, patrimoine basque, immobilier neuf, vente et investissement locatif : les articles de HALL640."],
  agence:["L'agence HALL640, Pays basque et sud Landes","Agence immobilière indépendante entre Pays basque (64) et sud des Landes (40) : biens de prestige, neuf, foncier."],
- contact:["Contact et rendez-vous | HALL640","Prenez rendez-vous avec un conseiller HALL640, à l'agence, sur un programme ou en visio."],
+ mentions:["Mentions légales | HALL640","Mentions légales, carte professionnelle et informations réglementaires de l'agence HALL640."],contact:["Contact et rendez-vous | HALL640","Prenez rendez-vous avec un conseiller HALL640, à l'agence, sur un programme ou en visio."],
  espace:["Espace acquéreur | HALL640","Suivez votre logement neuf : avancement du chantier, appels de fonds, documents."],
  favoris:["Mes favoris | HALL640","Les biens que vous avez sélectionnés."]};
 const unesc=x=>String(x).replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&");
@@ -1038,7 +1067,7 @@ let lastSolid=null;addEventListener("scroll",()=>{const s=scrollY>40||!overR(rou
 function go(){const h=(location.hash||"#accueil").slice(1)||"accueil";let r=h;
  if(h==="vefa-simulateur"){r="vefa"}
  route=r;$("#mnav").classList.remove("open");
- if(r==="accueil")home();else if(r==="neuf")neuf();else if(r.startsWith("programme-"))programme(r.slice(10));else if(r==="vefa")vefa();else if(r==="acheter")acheter();else if(r.startsWith("bien-"))bien(r.slice(5));else if(r==="favoris")favoris();else if(r==="journal")journal();else if(r.startsWith("article-"))article(r.slice(8));else if(r==="pro")pro();else if(r.startsWith("crm"))crm(r);else if(r==="financer"||r.startsWith("financer-"))financer(r.split("-")[1]);else if(r==="vendre")vendre();else if(r==="espace")espace();else if(r==="agence")agence();else if(r==="contact")contact();else notFound();
+ if(r==="accueil")home();else if(r==="neuf")neuf();else if(r.startsWith("programme-"))programme(r.slice(10));else if(r==="vefa")vefa();else if(r==="acheter")acheter();else if(r.startsWith("bien-"))bien(r.slice(5));else if(r==="favoris")favoris();else if(r==="journal")journal();else if(r.startsWith("article-"))article(r.slice(8));else if(r==="pro")pro();else if(r.startsWith("crm"))crm(r);else if(r==="financer"||r.startsWith("financer-"))financer(r.split("-")[1]);else if(r==="vendre")vendre();else if(r==="espace")espace();else if(r==="agence")agence();else if(r==="contact")contact();else if(r==="mentions")mentions();else notFound();
  $$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+r||(r.startsWith("programme-")&&a.getAttribute("href")==="#neuf")||(r.startsWith("bien-")&&a.getAttribute("href")==="#acheter")||(r.startsWith("financer")&&a.getAttribute("href")==="#financer")));saveFav();seo(r);const buy=/^(acheter|neuf|pro|bien-|programme-)/.test(r);$("#ddb").classList.toggle("on",buy);$(".dd").classList.remove("open");$("#ddb").setAttribute("aria-expanded","false");
  lastSolid=null;head();reveal();
  if(h==="vefa-simulateur"){setTimeout(()=>$("#sim").scrollIntoView(),30)}else scrollTo(0,0)}
